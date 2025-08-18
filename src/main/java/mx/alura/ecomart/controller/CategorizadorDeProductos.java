@@ -21,7 +21,23 @@ public class CategorizadorDeProductos {
      */
     @GetMapping("")
     String categorizarProductos(String producto) {
-        var system = "Tu eres un categorizador de productos"; // rol de la IA
+        // rol de la IA
+        var system = """
+                Actua como un categorizador de productos y debes responder solo el nombre
+                de la categoria del producto informado
+
+                Escoge una categoria de siguiente lista:
+
+                1. Higine Personal
+                2. Electronicos
+                3. Deportes
+                4. Otros
+
+                Ejemplo de uso:
+
+                Producto  : Pelota de futbol
+                Respuesta : Deporte
+                """;
         return this.chatClient.prompt()
                 .system(system)
                 .user(producto)
