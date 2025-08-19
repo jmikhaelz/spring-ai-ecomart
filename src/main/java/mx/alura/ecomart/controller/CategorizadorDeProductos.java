@@ -16,7 +16,7 @@ public class CategorizadorDeProductos {
         private final ChatClient chatClient;
 
         public CategorizadorDeProductos(ChatClient.Builder chatClientBuilder) {
-                var model = "gpt-40-mini";
+                var model = "gpt-4o";
                 this.chatClient = chatClientBuilder
                                 .defaultOptions(ChatOptions.builder().model(model).build())
                                 .build();
