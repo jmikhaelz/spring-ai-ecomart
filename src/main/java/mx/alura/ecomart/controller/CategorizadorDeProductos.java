@@ -9,10 +9,13 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/categorizador")
 public class CategorizadorDeProductos {
-    private ChatClient chatClient;
+    private final ChatClient chatClient;
 
-    public void GeneradorDeProductor(ChatClient.Builder chatClientBuilder) {
-        this.chatClient = chatClientBuilder.build();
+    public CategorizadorDeProductos(ChatClient.Builder chatClientBuilder) {
+        var model = "gpt-40-mini";
+        this.chatClient = chatClientBuilder
+                .defaultOptions(ChatOptions.builder().model(model).build())
+                .build();
     }
 
     /*
@@ -38,10 +41,14 @@ public class CategorizadorDeProductos {
                 Producto  : Pelota de futbol
                 Respuesta : Deporte
                 """;
+        var model = "gpt-40-mini";
         return this.chatClient.prompt()
                 .system(system)
                 .user(producto)
-                .options(ChatOptions.builder().temperature(0.82).build())
+                .options(ChatOptions.builder()
+                        .model(model)
+                        .temperature(0.82)
+                        .build())
                 .call()
                 .content();
     }
